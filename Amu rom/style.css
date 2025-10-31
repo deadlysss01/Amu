@@ -1,0 +1,129 @@
+@import url('https://fonts.cdnfonts.com/css/ica-rubrik-black');
+@import url('https://fonts.cdnfonts.com/css/poppins');
+
+.banner {
+    width: 100%;
+    height: 100vh;
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.banner .slider {
+    position: absolute;
+    width: 260px;
+    height: 320px;
+    top: 5%;
+    left: calc(50% - 130px);
+    transform-style: preserve-3d;
+    transform: perspective(1400px);
+    animation: autoRun 25s linear infinite;
+    z-index: 2;
+}
+
+@keyframes autoRun {
+    from {
+        transform: perspective(1400px) rotateX(-16deg) rotateY(0deg);
+    }
+    to {
+        transform: perspective(1400px) rotateX(-16deg) rotateY(360deg);
+    }
+}
+
+/* ✅ Increased image size + clarity */
+.banner .slider .item {
+    position: absolute;
+    inset: 0 0 0 0;
+    transform:
+        rotateY(calc((var(--position) - 1) * (360 / var(--quantity)) * 1deg))
+        translateZ(520px);
+}
+
+.banner .slider .item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 14px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+}
+
+/* ✅ Perfectly arranged romantic content */
+.banner .content {
+    position: absolute;
+    bottom: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1200px, 100vw);
+    text-align: center;
+    z-index: 3;
+}
+
+.banner .content h1 {
+    font-family: 'ICA Rubrik';
+    font-size: 7em;
+    color: #ffe600;
+    text-shadow: 0px 5px 25px rgba(255, 0, 128, 0.7);
+}
+
+.banner .content .author {
+    font-family: Poppins;
+    margin-top: 20px;
+    color: white;
+    text-shadow: 0px 5px 20px rgba(0, 0, 0, 0.6);
+}
+
+.banner .content h2 {
+    font-size: 2.2em;
+    margin-bottom: 10px;
+}
+
+.banner .content p {
+    font-size: 1.2em;
+}
+
+/* ✅ Mobile View Fixes */
+@media screen and (max-width: 1023px) {
+    .banner .slider {
+        width: 180px;
+        height: 230px;
+        left: calc(50% - 120px);
+    }
+
+    .banner .slider .item {
+        transform:
+            rotateY(calc((var(--position) - 1) * (360 / var(--quantity)) * 1deg))
+            translateZ(300px);
+    }
+
+    .banner .content h1 {
+        font-size: 4em;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .banner .slider {
+        width: 150px;
+        height: 200px;
+        left: calc(50% - 90px);
+    }
+
+    .banner .slider .item {
+        transform:
+            rotateY(calc((var(--position) - 1) * (360 / var(--quantity)) * 1deg))
+            translateZ(250px);
+    }
+
+    .banner .content h1 {
+        font-size: 3em;
+    }
+
+    .banner .content h2 {
+        font-size: 1.6em;
+    }
+
+    .banner .content p {
+        font-size: 1em;
+    }
+}

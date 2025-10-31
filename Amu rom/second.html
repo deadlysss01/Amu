@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Will You Be Mine?</title>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #ffb3d9, #ffdde1);
+            font-family: "Poppins", sans-serif;
+            text-align: center;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        #gifBox {
+            width: 240px;
+            height: 240px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            transition: 0.4s;
+        }
+
+        /* Fade animation */
+        .fade {
+            opacity: 0;
+            transform: scale(0.9);
+        }
+
+        h2 {
+            margin-top: 20px;
+            color: #8a017b;
+            font-size: 26px;
+            min-height: 40px;
+            transition: 0.4s;
+            opacity: 1;
+        }
+
+        /* Fade animation for text */
+        .fade-text {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+
+        /* Button styles */
+        .buttons {
+            margin-top: 25px;
+            display: flex;
+            gap: 40px;
+        }
+
+        button {
+            padding: 12px 28px;
+            font-size: 22px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #yesBtn {
+            background-color: #ffb6c1;
+            color: #6a003d;
+        }
+
+        #yesBtn:hover {
+            background-color: #ff8fb1;
+            transform: scale(1.08);
+        }
+
+        /* Remove text, links, watermark from Tenor embeds */
+        .tenor-gif-embed a {
+            display: none !important;
+        }
+
+        .tenor-gif-embed .powered-by-tenor,
+        .tenor-gif-embed iframe {
+            pointer-events: none !important;
+        }
+
+        .tenor-gif-embed {
+            border: none !important;
+            outline: none !important;
+        }
+
+        .tenor-gif-embed:hover {
+            border: none !important;
+            outline: none !important;
+        }
+
+
+        /* Heartbeat animation */
+        @keyframes heartbeat {
+            0% {
+                transform: scale(1);
+            }
+
+            25% {
+                transform: scale(1.15);
+            }
+
+            50% {
+                transform: scale(1);
+            }
+
+            75% {
+                transform: scale(1.15);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        #noBtn {
+            background-color: #ffe3ec;
+            color: #d6005a;
+            position: relative;
+        }
+
+        #noBtn:hover {
+            background-color: #ffc2d1;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- GIF BOX -->
+    <div id="gifBox">
+        <div class="tenor-gif-embed" id="gifEmbed" data-postid="1397011065754977490" data-share-method="host"
+            data-aspect-ratio="1" data-width="100%">
+            <a href="https://tenor.com/view/blinking-eyes-gif-1397011065754977490"></a>
+        </div>
+    </div>
+
+    <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+    <h2 id="question">Do you love me? 💖</h2>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn">No</button>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById("noBtn");
+        const yesBtn = document.getElementById("yesBtn");
+        const question = document.getElementById("question");
+        const gifBox = document.getElementById("gifBox");
+
+        let noClickCount = 0;
+
+        const questions = [
+            "Are you sure? 🥺",
+            "Really sure?? 😢",
+            "Think again... Am I not cute? 😭",
+        ];
+
+        const gifCodes = [
+            "12611896631449379850",
+            "14561149834581989385",
+            "9743203998655728266",
+        ];
+
+        noBtn.addEventListener("click", () => {
+            noClickCount++;
+
+            if (noClickCount <= 3) {
+                animateChange();
+
+                setTimeout(() => {
+                    question.textContent = questions[noClickCount - 1];
+                    loadNewGIF(gifCodes[noClickCount - 1]);
+                }, 300);
+
+            } else {
+                moveNoButton();
+            }
+        });
+
+        function loadNewGIF(postid) {
+            // REMOVE old embed
+            const old = document.getElementById("gifEmbed");
+            if (old) old.remove();
+
+            // CREATE new embed
+            const newGif = document.createElement("div");
+            newGif.className = "tenor-gif-embed";
+            newGif.id = "gifEmbed";
+            newGif.setAttribute("data-postid", postid);
+            newGif.setAttribute("data-share-method", "host");
+            newGif.setAttribute("data-aspect-ratio", "1");
+            newGif.setAttribute("data-width", "100%");
+            gifBox.appendChild(newGif);
+
+            // REMOVE old script if present
+            const existing = document.getElementById("tenorScript");
+            if (existing) existing.remove();
+
+            // ADD new Tenor script
+            const script = document.createElement("script");
+            script.type = "text/javascript";
+            script.async = true;
+            script.id = "tenorScript";
+            script.src = "https://tenor.com/embed.js";
+            document.body.appendChild(script);
+        }
+
+
+        function animateChange() {
+            gifBox.classList.add("fade");
+            question.classList.add("fade-text");
+
+            setTimeout(() => {
+                gifBox.classList.remove("fade");
+                question.classList.remove("fade-text");
+            }, 300);
+        }
+
+        function moveNoButton() {
+            const maxX = window.innerWidth - noBtn.offsetWidth - 50;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 50;
+            const x = Math.random() * maxX;
+            const y = Math.random() * maxY;
+
+            noBtn.style.position = "absolute";
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        }
+
+        yesBtn.addEventListener("click", () => {
+            yesBtn.style.animation = "heartbeat 0.6s ease-in-out";
+            setTimeout(() => {
+                window.location.href = "/last.html";
+            }, 800);
+        });
+    </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Last Darling</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Romantic soft heart background */
+        body {
+            background-color: #c172f2;
+            overflow: hidden;
+            position: relative;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            width: min(1400px, 90vw);
+            height: 80%;
+            top: 8%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-image: url("/image/image copy 2.png");
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: top center;
+            opacity: 0.9;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .home-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #ffb6e6;
+            color: #6a006b;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: bold;
+            text-decoration: none;
+            box-shadow: 0 0 15px rgba(255, 80, 200, 0.7);
+            transition: 0.3s ease-in-out;
+            z-index: 9999;
+        }
+
+        .home-btn:hover {
+            transform: scale(1.1);
+            background: #ff90d8;
+            box-shadow: 0 0 25px rgba(255, 0, 140, 1);
+        }
+
+
+
+
+        /* Small floating hearts */
+        .bg-heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 18px;
+            animation: floatHearts 8s linear infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes floatHearts {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translateY(-120vh) scale(1.6);
+                opacity: 0;
+            }
+        }
+    </style>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Generate background hearts -->
+    <script>
+        for (let i = 0; i < 25; i++) {
+            const heart = document.createElement("div");
+            heart.className = "bg-heart";
+            heart.innerHTML = "💖";
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.bottom = "-50px";
+            heart.style.fontSize = (12 + Math.random() * 18) + "px";
+            heart.style.animationDuration = (6 + Math.random() * 4) + "s";
+
+            document.body.appendChild(heart);
+        }
+    </script>
+
+    <div class="banner">
+        <div class="slider" style="--quantity: 10">
+            <div class="item" style="--position: 1"><img src="/image/image1.png"></div>
+            <div class="item" style="--position: 2"><img src="/image/image2.png"></div>
+            <div class="item" style="--position: 3"><img src="/image/image copy.png"></div>
+            <div class="item" style="--position: 4"><img src="/image/image.png"></div>
+            <div class="item" style="--position: 5"><img src="/image/image3.jpg"></div>
+            <div class="item" style="--position: 6"><img src="/image/image4.jpg"></div>
+            <div class="item" style="--position: 7"><img src="/image/image7.jpg"></div>
+            <div class="item" style="--position: 8"><img src="/image/image6.jpg"></div>
+            <div class="item" style="--position: 9"><img src="/image/image5.jpg"></div>
+            <div class="item" style="--position: 10"><img src="/image/image3.jpg"></div>
+        </div>
+
+        <div class="content">
+            <h2 style="color: rgb(255, 140, 0);">Ahhh I know 😎</h2>
+            <h1>LOVE YOU TOO💖</h1>
+
+            <div class="author">
+                <h2>Shyam Sunder Singh</h2>
+                <p>“Being with you feels like you’ve gently assembled every part of me, piece by piece, all on your
+                    own.”</p>
+            </div>
+        </div>
+    </div>
+    <!-- Home Button -->
+    <a href="/start.html" class="home-btn">Home</a>
+
+</body>
+
+</html>
